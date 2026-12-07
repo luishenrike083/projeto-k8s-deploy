@@ -193,11 +193,8 @@ kubectl apply -f https://kind.sigs.k8s.io/examples/ingress/deploy-ingress-nginx.
 
 
 kubectl wait --namespace ingress-nginx \
-
   --for=condition=ready pod \
-
   --selector=app.kubernetes.io/component=controller \
-
   --timeout=120s
 
 ```
@@ -431,14 +428,13 @@ Aplicação atualizada no navegador após o retorno do PostgreSQL, comprovando q
 ![Dados preservados após reinicialização do banco](./prints/07-persistencia-dados.png)
 
 
-
----
-
 ## Boas Práticas e Recursos Extras
 
 ### 8. Health Checks e Gestão de Recursos (Bônus)
+
 Verificação nos manifestos YAML comprovando a configuração de `readinessProbe`, `livenessProbe` e `resources` nas três camadas da aplicação (`backend`, `frontend` e `database`).
 ![Configuração de readinessProbe, livenessProbe e resources nos manifestos](./prints/08-health-checks.png)
+---
 
 
 ## 8. Limpeza do Ambiente (Opcional)
