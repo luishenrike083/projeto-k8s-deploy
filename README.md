@@ -23,7 +23,6 @@ A aplicação é composta por três camadas distribuídas em dois namespaces (`a
 Usuário (http://localhost)
 
         │
-
         ▼
 
 NGINX Ingress Controller (app-ingress | namespace: app)
@@ -33,21 +32,20 @@ NGINX Ingress Controller (app-ingress | namespace: app)
  └── /api   ──► backend-service  (ClusterIP:5000) ──► Deployment backend  (2 réplicas)
 
                                                                │
-
+                                                               ▼
                                               (ConfigMap + Secret | DNS interno)
 
+                                                               │
                                                                ▼
 
                                           postgres-service.database.svc.cluster.local:5432
 
                                                                │
-
                                                                ▼
 
                                           StatefulSet postgres (1 réplica | namespace: database)
 
                                                                │
-
                                                                ▼
 
                                                   PVC postgres-pvc (1Gi | RWO)
@@ -105,49 +103,51 @@ As imagens customizadas foram construídas e publicadas em repositórios públic
 projeto-k8s-deploy/
 
 ├── kind-config.yaml
-
+│
 ├── namespace.yaml
-
+│
 ├── database/
-
+│
 │   ├── secret.yaml
-
+│
 │   ├── pvc.yaml
-
+│
 │   └── statefulset.yaml
-
+│
 ├── backend/
-
+│
 │   ├── configmap.yaml
-
+│
 │   ├── secret.yaml
-
+│
 │   └── deployment.yaml
-
+│
 ├── frontend/
-
+│
 │   └── deployment.yaml
-
+│
 ├── ingress/
-
+│
 │   └── ingress.yaml
-
+│
 ├── prints/
-
+│
 │   ├── 01-dockerhub.png
-
+│
 │   ├── 02-recursos-k8s.png
-
+│
 │   ├── 03-healthcheck.png
-
+│
 │   ├── 04-app-funcionando.png
-
+│
 │   ├── 05-alta-disponibilidade.png
-
+│
 │   ├── 06-persistencia-delete.png
-
-│   └── 07-persistencia-dados.png
-
+│
+│   ├── 07-persistencia-dados.png
+│
+│   └── 08-health-checks.png
+│
 └── README.md
 
 ```
@@ -434,6 +434,11 @@ Aplicação atualizada no navegador após o retorno do PostgreSQL, comprovando q
 
 ---
 
+## Boas Práticas e Recursos Extras
+
+### 8. Health Checks e Gestão de Recursos (Bônus)
+Verificação nos manifestos YAML comprovando a configuração de `readinessProbe`, `livenessProbe` e `resources` nas três camadas da aplicação (`backend`, `frontend` e `database`).
+![Configuração de readinessProbe, livenessProbe e resources nos manifestos](./prints/08-health-checks.png)
 
 
 ## 8. Limpeza do Ambiente (Opcional)
