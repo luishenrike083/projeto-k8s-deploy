@@ -98,7 +98,7 @@ Na raiz do repositório (`projeto-k8s-deploy/`), execute:
 ```bash
 kind create cluster --name projeto-k8s --config kind-config.yaml
 
-kubectl apply -f [https://kind.sigs.k8s.io/examples/ingress/deploy-ingress-nginx.yaml](https://kind.sigs.k8s.io/examples/ingress/deploy-ingress-nginx.yaml)
+kubectl apply -f https://kind.sigs.k8s.io/examples/ingress/deploy-ingress-nginx.yaml
 
 sleep 5
 kubectl wait --namespace ingress-nginx \
